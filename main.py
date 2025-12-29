@@ -14,7 +14,9 @@ mcp = FastMCP("Bookmark Manager")
 DATABASE_URL = os.getenv("DATABASE_URL")
 
 if not DATABASE_URL:
-    raise ValueError("DATABASE_URL environment variable is not set!")
+    print("Warning: DATABASE_URL environment variable is not set!")
+    print("Please set it in your deployment settings.")
+    DATABASE_URL = None  # Will fail when trying to connect, but won't prevent import
 
 def get_db_connection():
     """Create a database connection"""
@@ -41,8 +43,12 @@ def init_db():
     cursor.close()
     conn.close()
 
-# Initialize database on server start
-init_db()
+# Initialize database on server start (with error handling for deployment)
+try:
+    init_db()
+except Exception as e:
+    print(f"Warning: Could not initialize database: {e}")
+    print("Database will be initialized on first use.")
 
 @mcp.tool()
 def add_bookmark(url: str, title: str, description: str = "", tags: str = "") -> str:
