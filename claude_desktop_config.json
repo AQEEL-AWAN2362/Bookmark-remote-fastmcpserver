@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "bookmark-manager": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "E:\\bookmark-manager-remote",
+        "run",
+        "main.py"
+      ]
+    }
+  }
+}

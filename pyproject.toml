@@ -1,0 +1,12 @@
+[project]
+name = "bookmark-manager-remote"
+version = "0.1.0"
+description = "Simple Bookmark Manager MCP Server with PostgreSQL"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastmcp>=2.14.1",
+    "psycopg2>=2.9.11",
+    "psycopg2-binary>=2.9.9",
+    "python-dotenv>=1.0.0",
+]
